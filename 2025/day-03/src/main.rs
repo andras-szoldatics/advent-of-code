@@ -2,19 +2,18 @@ use std::fs::read_to_string;
 
 type Banks = Vec<i64>;
 
-fn banks_from(value: &str) -> Result<Banks, &'static str> {
-    Ok(value
+fn banks_from(value: &str) -> Banks {
+    value
         .chars()
-        .map(|c| c.to_digit(10).unwrap_or_default() as i64)
-        .collect::<Vec<_>>())
+        .map(|c| i64::from(c.to_digit(10).unwrap_or_default()))
+        .collect::<Vec<_>>()
 }
 
 fn parse_from_file() -> Vec<Banks> {
     read_to_string("input.txt")
         .unwrap()
         .lines()
-        .map(|l| banks_from(l))
-        .filter_map(Result::ok)
+        .map(banks_from)
         .collect::<Vec<_>>()
 }
 
@@ -38,10 +37,9 @@ fn largest_joltage(banks: &[i64], count: usize) -> i64 {
 
     // setup for iteration
     let mut scan_from = 0;
-    let mut scan_to = banks.len() - count;
 
     // execute N scans of the batteries
-    for _ in 0..count {
+    for scan_to in (banks.len() - count..).take(count) {
         // setup input slice
         let input = &banks[scan_from..=scan_to];
         let (best, best_ix) = best_joltage(input);
@@ -52,7 +50,6 @@ fn largest_joltage(banks: &[i64], count: usize) -> i64 {
 
         // shift scan parameters
         scan_from = scan_from + best_ix + 1;
-        scan_to += 1;
     }
 
     current_joltage

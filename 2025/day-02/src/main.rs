@@ -50,7 +50,7 @@ fn invalid_ids(range: &Range) -> (i64, i64) {
     let mut invalids = HashSet::new();
     let mut first_sum = 0;
 
-    for (&ix, &n) in range.start_numbers.iter() {
+    for (&ix, &n) in &range.start_numbers {
         let mut number = n;
         let mut cursor = n.to_string().repeat(ix).parse::<i64>().unwrap();
 
