@@ -20,7 +20,7 @@ If you want to test your input, this requires creating an ```input.txt``` file i
 | year | stars |
 |------|------:|
 | 2026 |     0 |
-| 2025 |     2 |
+| 2025 |     4 |
 | 2024 |    50 |
 | 2023 |    50 |
 | 2022 |    50 |
