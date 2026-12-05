@@ -4,3 +4,6 @@
 
 # filter out inputs
 **/input.txt
+
+# rust build stuff
+**/target

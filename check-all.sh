@@ -1,77 +1,42 @@
 #!/bin/bash
 
-function check_day() {
-    pushd ./$1 &>/dev/null
+source "$(dirname -- "${BASH_SOURCE[0]}")/scripts/common.sh" || exit 1
+
+function check_day_cpp() {
+    pushd "$1" &>/dev/null || exit 1
 
     echo
     echo "=== CHECKING DAY ==="
     echo $(pwd)
 
+    echo
     echo "--- building project ---"
     mkdir -p build
     pushd ./build &>/dev/null
 
+    run_step "cmake ..." cmake -DCMAKE_BUILD_TYPE=Debug .. || exit 1
+    run_step "build ..." cmake --build . || exit 1
+
+    popd &>/dev/null
+    popd &>/dev/null
+}
+
+
+function check_day_rust() {
+    pushd "$1" &>/dev/null || exit 1
+
     echo
-    echo -n "cmake ... "
-    cmake -DCMAKE_BUILD_TYPE=Debug .. &>/dev/null
-    if [ $? -ne 0 ]; then
-        echo "[fail]"
+    echo "=== CHECKING DAY ==="
+    echo $(pwd)
 
-        # re-run to show error
-        cmake -DCMAKE_BUILD_TYPE=Debug ..
-
-        exit 1
-    else
-        echo "[done]"
-    fi
-
-    echo -n "build ... "
-    cmake --build . &>/dev/null
-    if [ $? -ne 0 ]; then
-        echo "[fail]"
-
-        # re-run to show error
-        cmake --build .
-
-        exit 1
-    else
-        echo "[done]"
-    fi
-
-    popd &>/dev/null
-    popd &>/dev/null
-}
-
-function check_year() {
-    pushd ./$1 &>/dev/null
-
-    # iterate over all days
-    for i in $(ls .); do
-        if [ -d $i ]; then
-            check_day $i
-            
-            if [ $? -ne 0 ]; then
-                echo "=== FAILURE ==="
-                exit 1
-            fi
-        fi
-    done
+    echo
+    run_step "cargo ..." cargo build || exit 1
 
     popd &>/dev/null
 }
 
-CWD=$(dirname $0)
-# iterate over all directories
-for i in $(ls $CWD); do
-    if [ -d $i ]; then
-        check_year $i
 
-        if [ $? -ne 0 ]; then
-            echo "=== FAILURE ==="
-            exit 1
-        fi
-    fi
-done
+run_for_each_year check_day_cpp check_day_rust || exit 1
 
 echo
 echo "=== DONE ==="
