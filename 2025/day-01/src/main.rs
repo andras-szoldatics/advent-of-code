@@ -12,8 +12,8 @@ enum Direction {
 
 #[derive(Debug)]
 struct Rotation {
-    pub direction: Direction,
-    pub amount: i64,
+    direction: Direction,
+    amount: i64,
 }
 
 impl TryFrom<&str> for Rotation {

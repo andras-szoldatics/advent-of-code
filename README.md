@@ -5,6 +5,7 @@ These are my attempts at solving the new (& old) challenges of the yearly [Adven
 The solutions are organized in a subfolder structure: ```./{YEAR}/{DAY}```
 
 2015-2024, each solution is a simple CMAKE project using C++17 as a coding standard.
+
 2025+, each solution will be a simple rust binary package using the 2024 edition.
 
 Each project provides solutions to both the first & the second part of the day's challenge.
@@ -20,7 +21,7 @@ If you want to test your input, this requires creating an ```input.txt``` file i
 | year | stars |
 |------|------:|
 | 2026 |     0 |
-| 2025 |     6 |
+| 2025 |    10 |
 | 2024 |    50 |
 | 2023 |    50 |
 | 2022 |    50 |

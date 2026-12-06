@@ -6,10 +6,10 @@ use std::{
 #[derive(Debug)]
 struct Range {
     // limits of the range
-    pub minimum: i64,
-    pub maximum: i64,
+    minimum: i64,
+    maximum: i64,
     // helper values
-    pub start_numbers: HashMap<usize, i64>,
+    start_numbers: HashMap<usize, i64>,
 }
 
 impl TryFrom<&str> for Range {
