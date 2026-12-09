@@ -61,7 +61,7 @@ impl Manifold {
         (future, hits)
     }
 
-    pub fn analyze_manifold(&self) -> (i64, BeamTimeline) {
+    fn analyze_manifold(&self) -> (i64, BeamTimeline) {
         // setup initial beam state
         let mut beams = BeamTimeline::new();
         beams.insert(self.start, 1);

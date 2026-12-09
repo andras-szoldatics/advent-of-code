@@ -42,12 +42,7 @@ impl Lights {
         0
     }
 
-    fn transform_place(
-        &self,
-        original: (i64, i64),
-        rotation: u8,
-        flipped: bool,
-    ) -> (i64, i64) {
+    fn transform_place(&self, original: (i64, i64), rotation: u8, flipped: bool) -> (i64, i64) {
         let mut dimensions = self.dimensions;
         let mut place = original;
 
@@ -194,5 +189,8 @@ fn main() {
 
     // second part
     let target_place = shimmy_places(&lights);
-    println!("place of the light with the target id: {},{}", target_place.0, target_place.1);
+    println!(
+        "place of the light with the target id: {},{}",
+        target_place.0, target_place.1
+    );
 }

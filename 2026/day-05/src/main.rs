@@ -1,7 +1,7 @@
 use std::collections::{HashMap, VecDeque, hash_map::Entry::Vacant};
 
 #[derive(Debug)]
-pub enum Instruction {
+enum Instruction {
     // [9]
     AddNumber(i64),
     // [*9]

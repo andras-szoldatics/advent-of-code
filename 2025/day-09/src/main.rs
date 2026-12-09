@@ -142,11 +142,14 @@ fn find_largest_rectangle_inside(corners: &[Position]) -> i64 {
             let block_column_bottom = column_indices[&column_bottom];
 
             // check valid blocks
-            let inside_count =
-                prefix[block_row_right][block_column_bottom] + prefix[block_row_left][block_column_top]
-                - prefix[block_row_left][block_column_bottom] - prefix[block_row_right][block_column_top];
+            let inside_count = prefix[block_row_right][block_column_bottom]
+                + prefix[block_row_left][block_column_top]
+                - prefix[block_row_left][block_column_bottom]
+                - prefix[block_row_right][block_column_top];
 
-            if inside_count == (block_row_right - block_row_left) * (block_column_bottom - block_column_top) {
+            if inside_count
+                == (block_row_right - block_row_left) * (block_column_bottom - block_column_top)
+            {
                 // this is a valid area, as it has no holes
                 largest_area = area;
             }

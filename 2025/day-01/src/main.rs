@@ -65,7 +65,13 @@ fn count_matches(rotations: &[Rotation]) -> (i64, i64) {
 
         // some clicks are not included in the division
         let distance_to_zero = match rotation.direction {
-            Direction::Left => if current == MATCH { SIZE } else { current },
+            Direction::Left => {
+                if current == MATCH {
+                    SIZE
+                } else {
+                    current
+                }
+            }
             Direction::Right => SIZE - current,
         };
         if remainder >= distance_to_zero {

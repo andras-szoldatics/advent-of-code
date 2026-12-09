@@ -2,7 +2,7 @@ use std::collections::{HashMap, HashSet};
 
 type DirectedAcyclicGraph = HashMap<String, Vec<String>>;
 
-pub fn count_paths(graph: &DirectedAcyclicGraph, start: &str, end: &str) -> i64 {
+fn count_paths(graph: &DirectedAcyclicGraph, start: &str, end: &str) -> i64 {
     // check for early return
     if start == end {
         return 1;
@@ -102,7 +102,6 @@ fn main() {
     let fft_to_dac = count_paths(&graph, "fft", "dac");
     let dac_to_out = count_paths(&graph, "dac", "out");
 
-    let total = (svr_to_dac * dac_to_fft * fft_to_out) +
-        (svr_to_fft * fft_to_dac * dac_to_out);
+    let total = (svr_to_dac * dac_to_fft * fft_to_out) + (svr_to_fft * fft_to_dac * dac_to_out);
     println!("total # of paths between svr & out: {total}");
 }

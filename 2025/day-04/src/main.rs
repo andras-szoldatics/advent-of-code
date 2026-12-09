@@ -16,10 +16,7 @@ fn parse_line(line: (usize, &str)) -> Vec<Roll> {
         let column = i64::try_from(ix).expect("column index does not fit");
 
         if c == '@' {
-            let roll = Roll {
-                row,
-                column,
-            };
+            let roll = Roll { row, column };
             rolls.push(roll);
         }
     }

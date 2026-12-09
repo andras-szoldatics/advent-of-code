@@ -16,7 +16,7 @@ struct Circuits {
 }
 
 impl Circuits {
-    pub fn get_free_ix(&self) -> usize {
+    fn get_free_ix(&self) -> usize {
         let mut ix = 1;
 
         while self.entries.contains_key(&ix) {
@@ -26,7 +26,7 @@ impl Circuits {
         ix
     }
 
-    pub fn merge_two_circuit(&mut self, first: usize, last: usize) {
+    fn merge_two_circuit(&mut self, first: usize, last: usize) {
         // re-map to smaller / larger
         let smaller = first.min(last);
         let larger = first.max(last);
