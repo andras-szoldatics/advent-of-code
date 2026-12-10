@@ -19,10 +19,16 @@ fn parse_from_file() -> Vec<Position> {
 
     for line in input.lines() {
         let parts: Vec<&str> = line.split(',').collect();
-        if parts.len() == 2 {
-            let c = parts[0].parse().unwrap();
-            let r = parts[1].parse().unwrap();
-            corners.push(Position { r, c });
+
+        match parts.as_slice() {
+            [r, c] => {
+                let r = r.parse().unwrap();
+                let c = c.parse().unwrap();
+
+                let position = Position { r, c };
+                corners.push(position);
+            }
+            _ => {}
         }
     }
 

@@ -56,10 +56,10 @@ fn parse_instruction(label: &str) -> Instruction {
                 Instruction::Multiply(number)
             } else if label.contains("->") {
                 // handle split
-                let parts: Vec<&str> = label.split("->").collect();
+                let (first, second) = label.split_once("->").unwrap();
 
-                let from = parts[0].parse().unwrap_or_default();
-                let to = parts[1].parse().unwrap_or_default();
+                let from = first.parse().unwrap_or_default();
+                let to = second.parse().unwrap_or_default();
                 Instruction::Replace(from, to)
             } else {
                 // handle lone number

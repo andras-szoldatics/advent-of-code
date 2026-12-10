@@ -49,11 +49,17 @@ fn parse_from_file() -> Vec<Node> {
 
     for line in input.lines() {
         let parts: Vec<&str> = line.split(',').collect();
-        if parts.len() == 3 {
-            let x = parts[0].parse().unwrap();
-            let y = parts[1].parse().unwrap();
-            let z = parts[2].parse().unwrap();
-            nodes.push(Node { x, y, z });
+
+        match parts.as_slice() {
+            [x, y, z] => {
+                let x = x.parse().unwrap();
+                let y = y.parse().unwrap();
+                let z = z.parse().unwrap();
+
+                let node = Node { x, y, z };
+                nodes.push(node);
+            }
+            _ => {}
         }
     }
 

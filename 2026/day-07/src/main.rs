@@ -43,7 +43,7 @@ fn parse_from_file() -> (TreasureMap, MicroLpProblem) {
     let mut constraints = Vec::new();
 
     for line in input.lines() {
-        let parts: Vec<&str> = line.split(' ').collect();
+        let parts: Vec<&str> = line.split_whitespace().collect();
 
         match parts.as_slice() {
             [place, "is", "at", value] => {
