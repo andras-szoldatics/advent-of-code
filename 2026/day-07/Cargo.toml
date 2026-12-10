@@ -1,0 +1,10 @@
+[package]
+name = "day-07"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+good_lp = { version = "1.15.3", features = ["microlp"], default-features = false }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
