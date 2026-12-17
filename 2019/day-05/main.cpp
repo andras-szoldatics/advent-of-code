@@ -1,9 +1,12 @@
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <queue>
 #include <sstream>
+#include <stdexcept>
+#include <string>
 #include <vector>
 
 using namespace std;
@@ -99,7 +102,7 @@ public:
         int64_t p1 = tapeRead();
         int64_t p2 = tapeRead();
         int64_t r = (modes.at(0) ? p1 : tapeAt(p1)) +
-            (modes.at(1) ? p2 : tapeAt(p2));
+                    (modes.at(1) ? p2 : tapeAt(p2));
 
         // store result
         int64_t p3 = tapeRead();
@@ -114,7 +117,7 @@ public:
         int64_t p1 = tapeRead();
         int64_t p2 = tapeRead();
         int64_t r = (modes.at(0) ? p1 : tapeAt(p1)) *
-            (modes.at(1) ? p2 : tapeAt(p2));
+                    (modes.at(1) ? p2 : tapeAt(p2));
 
         // store result
         int64_t p3 = tapeRead();

@@ -1,7 +1,10 @@
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <sstream>
+#include <stdexcept>
+#include <string>
 #include <vector>
 
 using namespace std;
