@@ -1,8 +1,10 @@
-#include <cstdint>
 #include <array>
+#include <cstddef>
+#include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <sstream>
+#include <string>
 #include <vector>
 
 using namespace std;
@@ -46,7 +48,7 @@ void executeFirst(Matrix& lights,
                 }
                 break;
             default:
-                (void) nullptr;
+                (void)nullptr;
             }
         }
     }
@@ -77,7 +79,7 @@ void executeSecond(Matrix& lights,
                 state += 2;
                 break;
             default:
-                (void) nullptr;
+                (void)nullptr;
             }
         }
     }

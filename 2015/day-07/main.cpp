@@ -1,13 +1,17 @@
+#include <cctype>
 #include <cstdint>
 #include <fstream>
 #include <functional>
 #include <iostream>
 #include <optional>
 #include <sstream>
+#include <string>
+#include <unordered_map>
+#include <utility>
 
 using namespace std;
 
-typedef function<uint16_t ()> Signal;
+typedef function<uint16_t()> Signal;
 
 class Wire {
 public:
@@ -59,14 +63,14 @@ public:
                 int64_t number = stoll(firstItem);
 
                 // assign a simple lambda
-                signal = [number] () -> uint16_t {
-                        return number;
-                    };
+                signal = [number]() -> uint16_t {
+                    return number;
+                };
             } else {
                 // assign copy lambda
-                signal = [&wires, firstItem] () -> uint16_t {
-                        return wires.at(firstItem).getSignal();
-                    };
+                signal = [&wires, firstItem]() -> uint16_t {
+                    return wires.at(firstItem).getSignal();
+                };
             }
         }
 
@@ -80,9 +84,9 @@ public:
             getline(buffer, id);
 
             // assign NOT lambda
-            signal = [&wires, secondItem] () -> uint16_t {
-                    return ~wires.at(secondItem).getSignal();
-                };
+            signal = [&wires, secondItem]() -> uint16_t {
+                return ~wires.at(secondItem).getSignal();
+            };
         }
 
         // retrieve fourth element
@@ -97,37 +101,37 @@ public:
             if (secondItem == string("AND")) {
                 if (firstItem == string("1")) {
                     // assign special AND lambda
-                    signal = [&wires, thirdItem] () -> uint16_t {
-                            return (0x01 &
-                                    wires.at(thirdItem).getSignal());
-                        };
+                    signal = [&wires, thirdItem]() -> uint16_t {
+                        return (0x01 &
+                                wires.at(thirdItem).getSignal());
+                    };
                 } else {
                     // assign AND lambda
-                    signal = [&wires, firstItem, thirdItem] () -> uint16_t {
-                            return (wires.at(firstItem).getSignal() &
-                                    wires.at(thirdItem).getSignal());
-                        };
+                    signal = [&wires, firstItem, thirdItem]() -> uint16_t {
+                        return (wires.at(firstItem).getSignal() &
+                                wires.at(thirdItem).getSignal());
+                    };
                 }
             } else if (secondItem == string("OR")) {
                 // assign OR lambda
-                signal = [&wires, firstItem, thirdItem] () -> uint16_t {
-                        return (wires.at(firstItem).getSignal() |
-                                wires.at(thirdItem).getSignal());
-                    };
+                signal = [&wires, firstItem, thirdItem]() -> uint16_t {
+                    return (wires.at(firstItem).getSignal() |
+                            wires.at(thirdItem).getSignal());
+                };
             } else {
                 // convert third item into number
                 int64_t number = stoll(thirdItem);
 
                 if (secondItem == string("LSHIFT")) {
                     // assign LSHIFT lambda
-                    signal = [&wires, firstItem, number] () -> uint16_t {
-                            return (wires.at(firstItem).getSignal() << number);
-                        };
+                    signal = [&wires, firstItem, number]() -> uint16_t {
+                        return (wires.at(firstItem).getSignal() << number);
+                    };
                 } else if (secondItem == string("RSHIFT")) {
                     // assign RSHIFT lambda
-                    signal = [&wires, firstItem, number] () -> uint16_t {
-                            return (wires.at(firstItem).getSignal() >> number);
-                        };
+                    signal = [&wires, firstItem, number]() -> uint16_t {
+                        return (wires.at(firstItem).getSignal() >> number);
+                    };
                 }
             }
         }

@@ -3,6 +3,7 @@
 #include <iostream>
 #include <memory>
 #include <sstream>
+#include <string>
 #include <vector>
 
 using namespace std;
@@ -114,7 +115,7 @@ public:
             value = valueB;
             break;
         default:
-            (void) nullptr;
+            (void)nullptr;
         }
 
         // execute instruction
@@ -149,7 +150,7 @@ public:
             }
             break;
         default:
-            (void) nullptr;
+            (void)nullptr;
             break;
         }
 
