@@ -1,9 +1,12 @@
 #include <cstdint>
 #include <algorithm>
+#include <cstddef>
 #include <fstream>
 #include <iostream>
 #include <limits>
 #include <sstream>
+#include <string>
+#include <utility>
 #include <vector>
 
 using namespace std;

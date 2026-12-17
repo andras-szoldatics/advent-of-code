@@ -1,10 +1,12 @@
 #include <cstdint>
 #include <algorithm>
 #include <array>
+#include <cstddef>
 #include <fstream>
 #include <iostream>
 #include <numeric>
 #include <sstream>
+#include <string>
 #include <vector>
 
 using namespace std;
@@ -42,7 +44,6 @@ int main() {
                 values.push_back(value);
             }
         }
-
     }
 
     // keep a running tally

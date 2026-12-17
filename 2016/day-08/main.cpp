@@ -1,6 +1,8 @@
-#include <cstdint>
+#include <cstddef>
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
+#include <string>
 #include <vector>
 
 using namespace std;
@@ -219,7 +221,8 @@ int main() {
 
     // display results
     cout << "[first] # of lit pixels: " << screen.litPixels() << endl;
-    cout << "[second] displayed pixels: " << endl << endl;
+    cout << "[second] displayed pixels: " << endl
+         << endl;
     screen.display();
 
     return 0;

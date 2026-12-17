@@ -1,10 +1,14 @@
 #include <algorithm>
 #include <cstdint>
+#include <cstddef>
 #include <fstream>
 #include <iostream>
 #include <queue>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
+#include <vector>
 
 using namespace std;
 

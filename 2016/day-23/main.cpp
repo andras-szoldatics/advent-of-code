@@ -3,6 +3,10 @@
 #include <functional>
 #include <iostream>
 #include <sstream>
+#include <string>
+#include <tuple>
+#include <unordered_map>
+#include <vector>
 
 using namespace std;
 
@@ -13,7 +17,7 @@ class Program;
 typedef tuple<string, string, string> Instruction;
 typedef vector<Instruction> Instructions;
 
-typedef function<void (Computer&, Program&)> Command;
+typedef function<void(Computer&, Program&)> Command;
 typedef vector<Command> Commands;
 
 class Computer {
@@ -68,10 +72,10 @@ public:
     }
 };
 
-const Command DEFAULT_COMMAND = [] (Computer&,
-                                    Program& program) {
-        program.cursor++;
-    };
+const Command DEFAULT_COMMAND = [](Computer&,
+                                   Program& program) {
+    program.cursor++;
+};
 
 Command createCPY(const string& argument1,
                   const string& argument2) {
@@ -80,17 +84,17 @@ Command createCPY(const string& argument1,
 
     if (regT != '\0') {
         if (regF != '\0') {
-            return [regT, regF] (Computer& computer,
-                                 Program& program) {
-                       computer.registers[regT] = computer.registers[regF];
-                       program.cursor++;
+            return [regT, regF](Computer& computer,
+                                Program& program) {
+                computer.registers[regT] = computer.registers[regF];
+                program.cursor++;
             };
         } else {
             int64_t value = stoll(argument1);
-            return [regT, value] (Computer& computer,
-                                  Program& program) {
-                       computer.registers[regT] = value;
-                       program.cursor++;
+            return [regT, value](Computer& computer,
+                                 Program& program) {
+                computer.registers[regT] = value;
+                program.cursor++;
             };
         }
     }
@@ -101,10 +105,10 @@ Command createCPY(const string& argument1,
 Command createINC(const string& argument) {
     char reg = getRegister(argument);
     if (reg != '\0') {
-        return [reg] (Computer& computer,
-                      Program& program) {
-                   computer.registers[reg]++;
-                   program.cursor++;
+        return [reg](Computer& computer,
+                     Program& program) {
+            computer.registers[reg]++;
+            program.cursor++;
         };
     }
 
@@ -114,10 +118,10 @@ Command createINC(const string& argument) {
 Command createDEC(const string& argument) {
     char reg = getRegister(argument);
     if (reg != '\0') {
-        return [reg] (Computer& computer,
-                      Program& program) {
-                   computer.registers[reg]--;
-                   program.cursor++;
+        return [reg](Computer& computer,
+                     Program& program) {
+            computer.registers[reg]--;
+            program.cursor++;
         };
     }
 
@@ -131,46 +135,46 @@ Command createJNZ(const string& argument1,
 
     if (regO != '\0') {
         if (regV != '\0') {
-            return [regV, regO] (Computer& computer,
-                                 Program& program) {
-                       if (computer.registers[regV] != 0) {
-                           program.cursor += computer.registers[regO];
-                       } else {
-                           program.cursor++;
-                       }
+            return [regV, regO](Computer& computer,
+                                Program& program) {
+                if (computer.registers[regV] != 0) {
+                    program.cursor += computer.registers[regO];
+                } else {
+                    program.cursor++;
+                }
             };
         } else {
             int64_t value = stoll(argument1);
-            return [value, regO] (Computer& computer,
-                                  Program& program) {
-                       if (value != 0) {
-                           program.cursor += computer.registers[regO];
-                       } else {
-                           program.cursor++;
-                       }
+            return [value, regO](Computer& computer,
+                                 Program& program) {
+                if (value != 0) {
+                    program.cursor += computer.registers[regO];
+                } else {
+                    program.cursor++;
+                }
             };
         }
     } else {
         int64_t offset = stoll(argument2);
 
         if (regV != '\0') {
-            return [regV, offset] (Computer& computer,
-                                   Program& program) {
-                       if (computer.registers[regV] != 0) {
-                           program.cursor += offset;
-                       } else {
-                           program.cursor++;
-                       }
+            return [regV, offset](Computer& computer,
+                                  Program& program) {
+                if (computer.registers[regV] != 0) {
+                    program.cursor += offset;
+                } else {
+                    program.cursor++;
+                }
             };
         } else {
             int64_t value = stoll(argument1);
-            return [value, offset] (Computer&,
-                                    Program& program) {
-                       if (value != 0) {
-                           program.cursor += offset;
-                       } else {
-                           program.cursor++;
-                       }
+            return [value, offset](Computer&,
+                                   Program& program) {
+                if (value != 0) {
+                    program.cursor += offset;
+                } else {
+                    program.cursor++;
+                }
             };
         }
     }
@@ -180,76 +184,76 @@ Command createTGL(const string& argument1) {
     char reg = getRegister(argument1);
 
     if (reg != '\0') {
-        return [reg] (Computer& computer,
-                      Program& program) {
-                   int64_t offset = computer.registers[reg];
+        return [reg](Computer& computer,
+                     Program& program) {
+            int64_t offset = computer.registers[reg];
 
-                   // shift cursor
-                   program.cursor += offset;
+            // shift cursor
+            program.cursor += offset;
 
-                   if (program.inBounds()) {
-                       // retrieve original instruction
-                       Instruction& instruction = program.instructions[program.cursor];
+            if (program.inBounds()) {
+                // retrieve original instruction
+                Instruction& instruction = program.instructions[program.cursor];
 
-                       if (get<2>(instruction).empty()) {
-                           if (get<0>(instruction) == "inc") {
-                               get<0>(instruction) = "dec";
-                           } else {
-                               get<0>(instruction) = "inc";
-                           }
-                       } else {
-                           if (get<0>(instruction) == "jnz") {
-                               get<0>(instruction) = "cpy";
-                           } else {
-                               get<0>(instruction) = "jnz";
-                           }
-                       }
+                if (get<2>(instruction).empty()) {
+                    if (get<0>(instruction) == "inc") {
+                        get<0>(instruction) = "dec";
+                    } else {
+                        get<0>(instruction) = "inc";
+                    }
+                } else {
+                    if (get<0>(instruction) == "jnz") {
+                        get<0>(instruction) = "cpy";
+                    } else {
+                        get<0>(instruction) = "jnz";
+                    }
+                }
 
-                       // rewrite command from instruction
-                       program.commands[program.cursor] = computer.createCommand(instruction);
-                   }
+                // rewrite command from instruction
+                program.commands[program.cursor] = computer.createCommand(instruction);
+            }
 
-                   // restore cursor
-                   program.cursor -= offset;
+            // restore cursor
+            program.cursor -= offset;
 
-                   // command executed
-                   program.cursor++;
+            // command executed
+            program.cursor++;
         };
     } else {
         int64_t offset = stoll(argument1);
 
-        return [offset] (Computer& computer,
-                         Program& program) {
-                   // shift cursor
-                   program.cursor += offset;
+        return [offset](Computer& computer,
+                        Program& program) {
+            // shift cursor
+            program.cursor += offset;
 
-                   if (program.inBounds()) {
-                       // retrieve original instruction
-                       Instruction& instruction = program.instructions[program.cursor];
+            if (program.inBounds()) {
+                // retrieve original instruction
+                Instruction& instruction = program.instructions[program.cursor];
 
-                       if (get<2>(instruction).empty()) {
-                           if (get<0>(instruction) == "inc") {
-                               get<0>(instruction) = "dec";
-                           } else {
-                               get<0>(instruction) = "inc";
-                           }
-                       } else {
-                           if (get<0>(instruction) == "jnz") {
-                               get<0>(instruction) = "cpy";
-                           } else {
-                               get<0>(instruction) = "jnz";
-                           }
-                       }
+                if (get<2>(instruction).empty()) {
+                    if (get<0>(instruction) == "inc") {
+                        get<0>(instruction) = "dec";
+                    } else {
+                        get<0>(instruction) = "inc";
+                    }
+                } else {
+                    if (get<0>(instruction) == "jnz") {
+                        get<0>(instruction) = "cpy";
+                    } else {
+                        get<0>(instruction) = "jnz";
+                    }
+                }
 
-                       // rewrite command from instruction
-                       program.commands[program.cursor] = computer.createCommand(instruction);
-                   }
+                // rewrite command from instruction
+                program.commands[program.cursor] = computer.createCommand(instruction);
+            }
 
-                   // restore cursor
-                   program.cursor -= offset;
+            // restore cursor
+            program.cursor -= offset;
 
-                   // command executed
-                   program.cursor++;
+            // command executed
+            program.cursor++;
         };
     }
 

@@ -1,8 +1,13 @@
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <functional>
 #include <iostream>
 #include <sstream>
+#include <string>
+#include <tuple>
+#include <unordered_map>
+#include <vector>
 
 using namespace std;
 
@@ -40,7 +45,7 @@ class Program;
 typedef tuple<string, string, string> Instruction;
 typedef vector<Instruction> Instructions;
 
-typedef function<void (Computer&, Program&)> Command;
+typedef function<void(Computer&, Program&)> Command;
 typedef vector<Command> Commands;
 
 class Program {
@@ -67,10 +72,10 @@ public:
     }
 };
 
-const Command DEFAULT_COMMAND = [] (Computer&,
-                                    Program& program) {
-        program.cursor++;
-    };
+const Command DEFAULT_COMMAND = [](Computer&,
+                                   Program& program) {
+    program.cursor++;
+};
 
 Command createCPY(const string& argument1,
                   const string& argument2) {
@@ -79,17 +84,17 @@ Command createCPY(const string& argument1,
 
     if (regT != '\0') {
         if (regF != '\0') {
-            return [regT, regF] (Computer& computer,
-                                 Program& program) {
-                       computer.registers[regT] = computer.registers[regF];
-                       program.cursor++;
+            return [regT, regF](Computer& computer,
+                                Program& program) {
+                computer.registers[regT] = computer.registers[regF];
+                program.cursor++;
             };
         } else {
             int64_t value = stoll(argument1);
-            return [regT, value] (Computer& computer,
-                                  Program& program) {
-                       computer.registers[regT] = value;
-                       program.cursor++;
+            return [regT, value](Computer& computer,
+                                 Program& program) {
+                computer.registers[regT] = value;
+                program.cursor++;
             };
         }
     }
@@ -100,10 +105,10 @@ Command createCPY(const string& argument1,
 Command createINC(const string& argument) {
     char reg = getRegister(argument);
     if (reg != '\0') {
-        return [reg] (Computer& computer,
-                      Program& program) {
-                   computer.registers[reg]++;
-                   program.cursor++;
+        return [reg](Computer& computer,
+                     Program& program) {
+            computer.registers[reg]++;
+            program.cursor++;
         };
     }
 
@@ -113,10 +118,10 @@ Command createINC(const string& argument) {
 Command createDEC(const string& argument) {
     char reg = getRegister(argument);
     if (reg != '\0') {
-        return [reg] (Computer& computer,
-                      Program& program) {
-                   computer.registers[reg]--;
-                   program.cursor++;
+        return [reg](Computer& computer,
+                     Program& program) {
+            computer.registers[reg]--;
+            program.cursor++;
         };
     }
 
@@ -130,46 +135,46 @@ Command createJNZ(const string& argument1,
 
     if (regO != '\0') {
         if (regV != '\0') {
-            return [regV, regO] (Computer& computer,
-                                 Program& program) {
-                       if (computer.registers[regV] != 0) {
-                           program.cursor += computer.registers[regO];
-                       } else {
-                           program.cursor++;
-                       }
+            return [regV, regO](Computer& computer,
+                                Program& program) {
+                if (computer.registers[regV] != 0) {
+                    program.cursor += computer.registers[regO];
+                } else {
+                    program.cursor++;
+                }
             };
         } else {
             int64_t value = stoll(argument1);
-            return [value, regO] (Computer& computer,
-                                  Program& program) {
-                       if (value != 0) {
-                           program.cursor += computer.registers[regO];
-                       } else {
-                           program.cursor++;
-                       }
+            return [value, regO](Computer& computer,
+                                 Program& program) {
+                if (value != 0) {
+                    program.cursor += computer.registers[regO];
+                } else {
+                    program.cursor++;
+                }
             };
         }
     } else {
         int64_t offset = stoll(argument2);
 
         if (regV != '\0') {
-            return [regV, offset] (Computer& computer,
-                                   Program& program) {
-                       if (computer.registers[regV] != 0) {
-                           program.cursor += offset;
-                       } else {
-                           program.cursor++;
-                       }
+            return [regV, offset](Computer& computer,
+                                  Program& program) {
+                if (computer.registers[regV] != 0) {
+                    program.cursor += offset;
+                } else {
+                    program.cursor++;
+                }
             };
         } else {
             int64_t value = stoll(argument1);
-            return [value, offset] (Computer&,
-                                    Program& program) {
-                       if (value != 0) {
-                           program.cursor += offset;
-                       } else {
-                           program.cursor++;
-                       }
+            return [value, offset](Computer&,
+                                   Program& program) {
+                if (value != 0) {
+                    program.cursor += offset;
+                } else {
+                    program.cursor++;
+                }
             };
         }
     }
@@ -178,18 +183,18 @@ Command createJNZ(const string& argument1,
 Command createOUT(const string& argument1) {
     char reg = getRegister(argument1);
     if (reg != '\0') {
-        return [reg] (Computer& computer,
-                      Program& program) {
-                   computer.buffer.push_back(computer.registers[reg]);
-                   program.cursor++;
+        return [reg](Computer& computer,
+                     Program& program) {
+            computer.buffer.push_back(computer.registers[reg]);
+            program.cursor++;
         };
     }
 
     int64_t value = stoll(argument1);
-    return [value] (Computer& computer,
-                    Program& program) {
-               computer.buffer.push_back(value);
-               program.cursor++;
+    return [value](Computer& computer,
+                   Program& program) {
+        computer.buffer.push_back(value);
+        program.cursor++;
     };
 }
 

@@ -3,6 +3,8 @@
 #include <iostream>
 #include <queue>
 #include <sstream>
+#include <string>
+#include <utility>
 #include <vector>
 
 // 3rd-party includes
@@ -15,7 +17,7 @@ string md5Hash(const std::string& input) {
     EVP_MD_CTX* md5Context = EVP_MD_CTX_new();
     EVP_DigestInit_ex(md5Context, EVP_md5(), nullptr);
     EVP_DigestUpdate(md5Context, input.c_str(), static_cast<unsigned long>(input.size()));
-    uint resultSize = EVP_MD_size(EVP_md5());
+    unsigned int resultSize = EVP_MD_size(EVP_md5());
     unsigned char result[resultSize];
     EVP_DigestFinal_ex(md5Context, result, &resultSize);
 
