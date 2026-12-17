@@ -1,9 +1,13 @@
+#include <algorithm>
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
+#include <functional>
 #include <iostream>
+#include <string>
 #include <unordered_map>
-#include <vector>
+#include <utility>
 
 using namespace std;
 
@@ -86,7 +90,7 @@ public:
 };
 
 namespace std {
-template<>
+template <>
 struct hash<DiracState> {
     size_t operator()(const DiracState& state) const {
         size_t hash = state.players.at(0).position;
@@ -109,15 +113,15 @@ struct hash<DiracState> {
 
 }
 
-const array<pair<int64_t, int64_t>, 7> DIRAC_DICE = { {
-    { 3, 1 },
-    { 4, 3 },
-    { 5, 6 },
-    { 6, 7 },
-    { 7, 6 },
-    { 8, 3 },
-    { 9, 1 }
-} };
+const array<pair<int64_t, int64_t>, 7> DIRAC_DICE = {
+    pair<int64_t, int64_t>{ 3, 1 },
+    pair<int64_t, int64_t>{ 4, 3 },
+    pair<int64_t, int64_t>{ 5, 6 },
+    pair<int64_t, int64_t>{ 6, 7 },
+    pair<int64_t, int64_t>{ 7, 6 },
+    pair<int64_t, int64_t>{ 8, 3 },
+    pair<int64_t, int64_t>{ 9, 1 },
+};
 
 typedef pair<int64_t, int64_t> Wins;
 typedef unordered_map<DiracState, Wins> DiracCache;

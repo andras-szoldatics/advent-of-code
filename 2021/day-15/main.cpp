@@ -1,8 +1,11 @@
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <queue>
+#include <string>
 #include <unordered_set>
 #include <vector>
 
@@ -10,11 +13,11 @@ using namespace std;
 
 typedef array<int64_t, 2> Coordinate;
 
-template<>
+template <>
 struct std::hash<Coordinate> {
     std::size_t operator()(const array<int64_t, 2>& a) const {
-        std::size_t h1 = std::hash<int64_t>() (a.at(0));
-        std::size_t h2 = std::hash<int64_t>() (a.at(1));
+        std::size_t h1 = std::hash<int64_t>()(a.at(0));
+        std::size_t h2 = std::hash<int64_t>()(a.at(1));
 
         return (h1 + h2);
     }

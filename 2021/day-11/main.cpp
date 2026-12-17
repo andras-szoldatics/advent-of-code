@@ -1,8 +1,12 @@
+#include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <array>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <queue>
+#include <string>
 #include <unordered_set>
 
 using namespace std;
@@ -11,11 +15,11 @@ const int64_t ARRAY_SIZE = 10;
 
 typedef array<int64_t, 2> Position;
 
-template<>
+template <>
 struct std::hash<Position> {
     std::size_t operator()(const Position& a) const {
-        std::size_t h1 = std::hash<int64_t>() (a[0]);
-        std::size_t h2 = std::hash<int64_t>() (a[1]);
+        std::size_t h1 = std::hash<int64_t>()(a[0]);
+        std::size_t h2 = std::hash<int64_t>()(a[1]);
 
         return (h1 + h2);
     }

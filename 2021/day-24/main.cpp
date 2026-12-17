@@ -1,8 +1,10 @@
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <stack>
+#include <string>
 
 using namespace std;
 

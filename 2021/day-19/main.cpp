@@ -1,8 +1,13 @@
+#include <algorithm>
 #include <array>
+#include <cstddef>
 #include <cstdint>
+#include <cstdlib>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <sstream>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -31,19 +36,19 @@ public:
         Coordinate result;
 
         result.x = x + (additive ? 1 : -1) *
-            (other.x * translation[0][0] +
-             other.y * translation[0][1] +
-             other.z * translation[0][2]);
+                           (other.x * translation[0][0] +
+                            other.y * translation[0][1] +
+                            other.z * translation[0][2]);
 
         result.y = y + (additive ? 1 : -1) *
-            (other.x * translation[1][0] +
-             other.y * translation[1][1] +
-             other.z * translation[1][2]);
+                           (other.x * translation[1][0] +
+                            other.y * translation[1][1] +
+                            other.z * translation[1][2]);
 
         result.z = z + (additive ? 1 : -1) *
-            (other.x * translation[2][0] +
-             other.y * translation[2][1] +
-             other.z * translation[2][2]);
+                           (other.x * translation[2][0] +
+                            other.y * translation[2][1] +
+                            other.z * translation[2][2]);
 
         return result;
     }
@@ -56,12 +61,12 @@ public:
 };
 
 namespace std {
-template<>
+template <>
 struct hash<Coordinate> {
     size_t operator()(const Coordinate& coordinate) const {
-        size_t bitfield = hash<int64_t>() (coordinate.x);
-        bitfield += hash<int64_t>() (coordinate.y);
-        bitfield += hash<int64_t>() (coordinate.z);
+        size_t bitfield = hash<int64_t>()(coordinate.x);
+        bitfield += hash<int64_t>()(coordinate.y);
+        bitfield += hash<int64_t>()(coordinate.z);
 
         return bitfield;
     }
@@ -133,11 +138,7 @@ vector<Translation> generateTranslations() {
                 }
 
                 // create translation
-                Translation entry = { {
-                    { { 0, 0, 0 } },
-                    { { 0, 0, 0 } },
-                    { { 0, 0, 0 } }
-                } };
+                Translation entry{};
 
                 entry[0][x % 3] = (x > 3 ? -1 : 1);
                 entry[1][y % 3] = (y > 3 ? -1 : 1);

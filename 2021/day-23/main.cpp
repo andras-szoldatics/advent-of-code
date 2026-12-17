@@ -1,11 +1,15 @@
 #include <algorithm>
 #include <array>
+#include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <fstream>
 #include <iostream>
 #include <queue>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 using namespace std;
@@ -48,11 +52,11 @@ typedef pair<size_t, size_t> Hash;
 
 namespace std {
 
-template<>
+template <>
 struct hash<Hash> {
     size_t operator()(const Hash& entry) const {
-        return hash<size_t>() (entry.first) +
-               hash<size_t>() (entry.second);
+        return hash<size_t>()(entry.first) +
+               hash<size_t>()(entry.second);
     }
 };
 

@@ -3,6 +3,7 @@
 #include <fstream>
 #include <iostream>
 #include <stack>
+#include <string>
 #include <unordered_map>
 #include <vector>
 

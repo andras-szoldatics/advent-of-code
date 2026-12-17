@@ -1,4 +1,4 @@
-#include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
@@ -6,6 +6,8 @@
 #include <memory>
 #include <optional>
 #include <stack>
+#include <string>
+#include <utility>
 #include <vector>
 
 using namespace std;

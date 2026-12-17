@@ -1,10 +1,10 @@
 #include <cstdint>
 #include <algorithm>
-#include <array>
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <sstream>
-#include <unordered_set>
+#include <string>
 #include <vector>
 
 using namespace std;
@@ -57,7 +57,6 @@ int main() {
         medianValue /= 2;
     } else {
         medianValue = crabMobiles.at(crabMobiles.size() / 2 + 1);
-
     }
 
     // change between median or mean

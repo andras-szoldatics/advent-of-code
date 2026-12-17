@@ -1,11 +1,13 @@
+#include <cstddef>
 #include <cstdint>
 #include <algorithm>
-#include <array>
 #include <fstream>
 #include <iostream>
 #include <map>
 #include <set>
 #include <sstream>
+#include <string>
+#include <utility>
 #include <vector>
 
 using namespace std;
@@ -90,7 +92,6 @@ public:
                 }
             }
         }
-
     }
 
     int64_t countSingularNumbersShown() {
