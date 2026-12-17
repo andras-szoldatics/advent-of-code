@@ -1,9 +1,13 @@
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <queue>
+#include <string>
 #include <unordered_map>
+#include <utility>
 
 using namespace std;
 
@@ -13,21 +17,20 @@ typedef unordered_map<Position, uint8_t> Topography;
 // extend hash functions
 
 namespace std {
-template<>
+template <>
 struct hash<Position> {
     size_t operator()(const Position& p) const {
-        return hash<int64_t>() (p.at(0)) + hash<int64_t>() (p.at(1));
+        return hash<int64_t>()(p.at(0)) + hash<int64_t>()(p.at(1));
     }
 };
 
 }
 
-const array<Position, 4> DIRECTIONS = { {
-    { -1, 0 },
-    { 0, 1 },
-    { 1, 0 },
-    { 0, -1 }
-} };
+const Position UP = { -1, 0 };
+const Position RIGHT = { 0, 1 };
+const Position DOWN = { 1, 0 };
+const Position LEFT = { 0, -1 };
+const array<Position, 4> DIRECTIONS = { UP, RIGHT, DOWN, LEFT };
 
 pair<size_t, size_t> walkTrail(const Topography& map,
                                const Position& start) {

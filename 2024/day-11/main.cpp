@@ -1,7 +1,10 @@
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
+#include <string>
 #include <unordered_map>
+#include <utility>
 
 using namespace std;
 

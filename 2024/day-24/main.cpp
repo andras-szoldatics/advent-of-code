@@ -1,14 +1,19 @@
 #include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <functional>
 #include <iostream>
 #include <optional>
 #include <sstream>
+#include <string>
+#include <unordered_map>
+#include <utility>
+#include <vector>
 
 using namespace std;
 
-typedef function<bool ()> Gate;
+typedef function<bool()> Gate;
 
 class Module {
 public:
@@ -210,7 +215,7 @@ string findFaultyWires(const unordered_map<string, Module>& modules) {
                     }
                 }
             } else if (module.id.front() != 'z') {
-                    faulty = true;
+                faulty = true;
             }
         }
 
@@ -283,23 +288,23 @@ int main() {
             size_t type = 0;
             if (op == string("AND")) {
                 gate = [&modules, in1, in2] {
-                        return modules.at(in1).get() && modules.at(in2).get();
-                    };
+                    return modules.at(in1).get() && modules.at(in2).get();
+                };
                 type = 1;
             } else if (op == string("OR")) {
                 gate = [&modules, in1, in2] {
-                        return modules.at(in1).get() || modules.at(in2).get();
-                    };
+                    return modules.at(in1).get() || modules.at(in2).get();
+                };
                 type = 2;
             } else if (op == string("XOR")) {
                 gate = [&modules, in1, in2] {
-                        return modules.at(in1).get() ^ modules.at(in2).get();
-                    };
+                    return modules.at(in1).get() ^ modules.at(in2).get();
+                };
                 type = 3;
             } else {
                 gate = [] {
-                        return false;
-                    };
+                    return false;
+                };
             }
 
             // add complex module

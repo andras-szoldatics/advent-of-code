@@ -1,6 +1,10 @@
 #include <array>
+#include <cstddef>
+#include <cstdint>
 #include <fstream>
+#include <functional>
 #include <iostream>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -12,10 +16,10 @@ typedef array<int64_t, 2> Position;
 // extend hash functions
 
 namespace std {
-template<>
+template <>
 struct hash<Position> {
     size_t operator()(const Position& p) const {
-        return hash<int64_t>() (p.at(0)) + hash<int64_t>() (p.at(1));
+        return hash<int64_t>()(p.at(0)) + hash<int64_t>()(p.at(1));
     }
 };
 
@@ -50,9 +54,9 @@ public:
 
     // utility functions
     unordered_set<size_t> checkMove(const unordered_set<Position>& walls,
-                   const unordered_map<Position, size_t>& lookup,
-                   const vector<Box>& boxes,
-                   const Position& direction) const {
+                                    const unordered_map<Position, size_t>& lookup,
+                                    const vector<Box>& boxes,
+                                    const Position& direction) const {
         // calculate next position
         Position nextLeft = {
             left.at(0) + direction.at(0),

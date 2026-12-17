@@ -1,10 +1,14 @@
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <queue>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 using namespace std;
@@ -16,10 +20,10 @@ typedef unordered_set<Position> Plot;
 // extend hash functions
 
 namespace std {
-template<>
+template <>
 struct hash<Position> {
     size_t operator()(const Position& p) const {
-        return hash<int64_t>() (p.at(0)) + hash<int64_t>() (p.at(1));
+        return hash<int64_t>()(p.at(0)) + hash<int64_t>()(p.at(1));
     }
 };
 
@@ -71,7 +75,6 @@ Plot floodFill(const Farm& map,
         } else {
             continue;
         }
-
 
         // add to plot
         plot.insert(current);
@@ -160,8 +163,6 @@ size_t checkCorner(bool first,
 
     return corners;
 }
-
-
 
 size_t secondFencing(const Plot& plot) {
     // temporary storage

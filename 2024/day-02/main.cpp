@@ -1,8 +1,10 @@
 #include <cstdint>
+#include <cstddef>
 #include <fstream>
 #include <iostream>
 #include <limits>
 #include <sstream>
+#include <string>
 #include <vector>
 
 using namespace std;

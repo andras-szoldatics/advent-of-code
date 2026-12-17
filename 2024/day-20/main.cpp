@@ -1,10 +1,15 @@
 #include <array>
+#include <cstddef>
 #include <cstdint>
+#include <cstdlib>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <queue>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
+#include <vector>
 
 using namespace std;
 
@@ -13,10 +18,10 @@ typedef array<int64_t, 2> Position;
 // extend hash functions
 
 namespace std {
-template<>
+template <>
 struct hash<Position> {
     size_t operator()(const Position& p) const {
-        return hash<int64_t>() (p.at(0)) + hash<int64_t>() (p.at(1));
+        return hash<int64_t>()(p.at(0)) + hash<int64_t>()(p.at(1));
     }
 };
 
@@ -170,13 +175,13 @@ int main() {
     int64_t firstShortcuts = findShortcuts(path, 2, 100);
 
     // display progress
-    cout <<  "[first] # of shortcuts: " << firstShortcuts << endl;
+    cout << "[first] # of shortcuts: " << firstShortcuts << endl;
 
     // check for shortcuts
     int64_t secondShortcuts = findShortcuts(path, 20, 100);
 
     // display progress
-    cout <<  "[second] # of shortcuts: " << secondShortcuts << endl;
+    cout << "[second] # of shortcuts: " << secondShortcuts << endl;
 
     return 0;
 }

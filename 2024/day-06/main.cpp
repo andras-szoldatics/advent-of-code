@@ -1,6 +1,10 @@
 #include <array>
+#include <cstddef>
+#include <cstdint>
 #include <fstream>
+#include <functional>
 #include <iostream>
+#include <string>
 #include <unordered_set>
 #include <vector>
 
@@ -15,22 +19,22 @@ typedef vector<Row> Matrix;
 // extend hash functions
 
 namespace std {
-template<>
+template <>
 struct hash<Position> {
     size_t operator()(const Position& p) const {
-        return hash<int64_t>() (p.at(0)) +
-               hash<int64_t>() (p.at(1));
+        return hash<int64_t>()(p.at(0)) +
+               hash<int64_t>()(p.at(1));
     }
 };
 
 }
 
-array<Position, 4> Directions = { {
-    { -1, 0 },
-    { 0, +1 },
-    { +1, 0 },
-    { 0, -1 }
-} };
+array<Position, 4> Directions = {
+    Position{ -1, 0 },
+    Position{ 0, +1 },
+    Position{ +1, 0 },
+    Position{ 0, -1 },
+};
 
 bool inBounds(const Position& widthAndHeight,
               int64_t row,

@@ -1,9 +1,12 @@
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <optional>
 #include <queue>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
 
@@ -14,10 +17,10 @@ typedef array<int64_t, 2> Position;
 // extend hash functions
 
 namespace std {
-template<>
+template <>
 struct hash<Position> {
     size_t operator()(const Position& p) const {
-        return hash<int64_t>() (p.at(0)) + hash<int64_t>() (p.at(1));
+        return hash<int64_t>()(p.at(0)) + hash<int64_t>()(p.at(1));
     }
 };
 
@@ -134,10 +137,8 @@ size_t scanPath(const unordered_set<Position> walls,
             continue;
         }
 
-
         // do the move
         doMove(walls, current, startQueue, false);
-
     }
 
     // setup for iteration
@@ -187,7 +188,6 @@ size_t scanPath(const unordered_set<Position> walls,
     }
 
     return tiles.size();
-
 }
 
 int main() {

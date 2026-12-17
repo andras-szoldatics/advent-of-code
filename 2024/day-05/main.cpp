@@ -1,8 +1,11 @@
 #include <algorithm>
+#include <cstddef>
+#include <cstdint>
 #include <fstream>
 #include <functional>
 #include <iostream>
 #include <sstream>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -73,9 +76,9 @@ int main() {
     // setup for iteration
     int64_t firstTotal = 0;
     int64_t secondTotal = 0;
-    function compare = [&rules] (int64_t f, int64_t s) -> bool {
-            return checkOrder(rules, f, s);
-        };
+    function compare = [&rules](int64_t f, int64_t s) -> bool {
+        return checkOrder(rules, f, s);
+    };
 
     // iterate over updates
     for (Update& update : updates) {

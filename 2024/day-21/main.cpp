@@ -1,10 +1,16 @@
 #include <array>
+#include <cstddef>
 #include <cstdint>
+#include <cstdlib>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <limits>
 #include <queue>
+#include <string>
 #include <unordered_map>
+#include <utility>
+#include <vector>
 
 using namespace std;
 
@@ -35,20 +41,20 @@ public:
 namespace std {
 // extend hash functions
 
-template<>
+template <>
 struct hash<Position> {
     size_t operator()(const Position& p) const {
-        return hash<int64_t>() (p.at(0)) +
-               hash<int64_t>() (p.at(1));
+        return hash<int64_t>()(p.at(0)) +
+               hash<int64_t>()(p.at(1));
     }
 };
 
-template<>
+template <>
 struct hash<Input> {
     size_t operator()(const Input& t) const {
-        return hash<size_t>() (t.depth) +
-               hash<char>() (t.from) +
-               hash<char>() (t.to);
+        return hash<size_t>()(t.depth) +
+               hash<char>()(t.from) +
+               hash<char>()(t.to);
     }
 };
 
@@ -86,33 +92,29 @@ public:
 
 // define different keypads
 
-Keypad NUMERIC = {
-    string("NUMERIC"),
-    {
-        { { 1, 1 }, '7' },
-        { { 1, 2 }, '8' },
-        { { 1, 3 }, '9' },
-        { { 2, 1 }, '4' },
-        { { 2, 2 }, '5' },
-        { { 2, 3 }, '6' },
-        { { 3, 1 }, '1' },
-        { { 3, 2 }, '2' },
-        { { 3, 3 }, '3' },
-        { { 4, 2 }, '0' },
-        { { 4, 3 }, 'A' }
-    }
+const unordered_map<Position, char> NUMERIC_KEYS = {
+    { { 1, 1 }, '7' },
+    { { 1, 2 }, '8' },
+    { { 1, 3 }, '9' },
+    { { 2, 1 }, '4' },
+    { { 2, 2 }, '5' },
+    { { 2, 3 }, '6' },
+    { { 3, 1 }, '1' },
+    { { 3, 2 }, '2' },
+    { { 3, 3 }, '3' },
+    { { 4, 2 }, '0' },
+    { { 4, 3 }, 'A' }
 };
+Keypad NUMERIC("NUMERIC", NUMERIC_KEYS);
 
-Keypad DIRECTIONAL = {
-    string("DIRECTIONAL"),
-    {
-        { { 1, 2 }, '^' },
-        { { 1, 3 }, 'A' },
-        { { 2, 1 }, '<' },
-        { { 2, 2 }, 'v' },
-        { { 2, 3 }, '>' }
-    }
+const unordered_map<Position, char> DIRECTIONAL_KEYS = {
+    { { 1, 2 }, '^' },
+    { { 1, 3 }, 'A' },
+    { { 2, 1 }, '<' },
+    { { 2, 2 }, 'v' },
+    { { 2, 3 }, '>' }
 };
+Keypad DIRECTIONAL("DIRECTIONAL", DIRECTIONAL_KEYS);
 
 const array<Position, 4> MOVES = { {
     { 0, 1 }, // RIGHT
@@ -121,12 +123,7 @@ const array<Position, 4> MOVES = { {
     { -1, 0 }, // UP
 } };
 
-const array<char, 4> CHARS = { {
-    '>',
-    'v',
-    '<',
-    '^'
-} };
+const array<char, 4> CHARS = { '>', 'v', '<', '^' };
 
 class PathEntry {
 public:
@@ -227,7 +224,7 @@ size_t computeComplexity(const vector<string>& targets,
     // iterate over targets
     for (const string& target : targets) {
         // temporary storage
-        size_t value= stoll(target);
+        size_t value = stoll(target);
         size_t totalCost = 0;
 
         // iterate over pairs of characters

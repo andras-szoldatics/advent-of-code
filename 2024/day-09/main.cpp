@@ -1,6 +1,9 @@
+#include <cstddef>
 #include <fstream>
 #include <iostream>
 #include <limits>
+#include <string>
+#include <utility>
 #include <vector>
 
 using namespace std;
@@ -186,7 +189,6 @@ size_t checkSum(const vector<Block>& disk) {
         } else {
             index += block.size;
         }
-
     }
 
     return sum;
