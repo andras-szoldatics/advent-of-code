@@ -1,11 +1,14 @@
+#include <cctype>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <limits>
-#include <queue>
 #include <sstream>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
+#include <vector>
 
 using namespace std;
 
@@ -92,7 +95,7 @@ int64_t search(vector<Valve>& valves,
         if (firstTime >= secondTime) {
             int64_t restOfTime = (firstTime - distances.at(firstIndex).at(i) - 1);
             int64_t pressure = (restOfTime * valve.flowRate) +
-                search(valves, distances, i, restOfTime, secondIndex, secondTime);
+                               search(valves, distances, i, restOfTime, secondIndex, secondTime);
 
             if (bestPressure < pressure) {
                 bestPressure = pressure;
@@ -103,7 +106,7 @@ int64_t search(vector<Valve>& valves,
             ((firstTime == secondTime) && (firstIndex != secondIndex))) {
             int64_t restOfTime = (secondTime - distances.at(secondIndex).at(i) - 1);
             int64_t pressure = (restOfTime * valve.flowRate) +
-                search(valves, distances, firstIndex, firstTime, i, restOfTime);
+                               search(valves, distances, firstIndex, firstTime, i, restOfTime);
 
             if (bestPressure < pressure) {
                 bestPressure = pressure;

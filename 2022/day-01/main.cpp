@@ -1,7 +1,9 @@
 #include <cstdint>
 #include <algorithm>
 #include <fstream>
+#include <functional>
 #include <iostream>
+#include <string>
 #include <vector>
 
 using namespace std;

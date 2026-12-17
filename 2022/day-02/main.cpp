@@ -1,6 +1,7 @@
 #include <cstdint>
 #include <fstream>
 #include <iostream>
+#include <string>
 
 using namespace std;
 
@@ -57,7 +58,7 @@ Move getWinningMove(Move other) {
         return Move::ROCK;
         break;
     default:
-        (void) nullptr; //NO-OP;
+        (void)nullptr; // NO-OP;
     }
 
     return Move::UNDEFINED;
@@ -79,7 +80,7 @@ Move getLosingMove(Move other) {
         return Move::PAPER;
         break;
     default:
-        (void) nullptr; //NO-OP;
+        (void)nullptr; // NO-OP;
     }
 
     return Move::UNDEFINED;
@@ -117,12 +118,12 @@ public:
             me = getWinningMove(elf);
             break;
         default:
-            (void) nullptr; // NO-OP
+            (void)nullptr; // NO-OP
         }
     }
 
     // scoring functions
-    ino64_t getScore() {
+    int64_t getScore() {
         int64_t score = static_cast<int64_t>(me);
 
         if (elf == me) {

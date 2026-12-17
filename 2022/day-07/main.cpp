@@ -1,7 +1,8 @@
-#include <cstdint>
+#include <cstddef>
 #include <fstream>
 #include <iostream>
 #include <memory>
+#include <string>
 #include <unordered_map>
 #include <vector>
 
@@ -72,7 +73,7 @@ int main() {
                 currentDirectory = currentDirectory->parent;
             } else if (line == string("$ ls")) {
                 // NO-OP
-                (void) nullptr;
+                (void)nullptr;
             } else if (line.substr(0, 5) == string("$ cd ")) {
                 // we entered a new directory, get name
                 string name = line.substr(5);

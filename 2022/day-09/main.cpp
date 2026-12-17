@@ -1,6 +1,10 @@
+#include <cstddef>
 #include <cstdint>
+#include <cstdlib>
 #include <fstream>
+#include <functional>
 #include <iostream>
+#include <string>
 #include <unordered_set>
 #include <vector>
 
@@ -46,18 +50,17 @@ public:
     void moveRight() {
         column++;
     }
-
 };
 
 // define hash function
 
 namespace std {
 
-template<>
+template <>
 struct hash<Knot> {
     size_t operator()(const Knot& object) const {
-        size_t bitfield = hash<int64_t>() (object.row);
-        bitfield += hash<int64_t>() (object.column);
+        size_t bitfield = hash<int64_t>()(object.row);
+        bitfield += hash<int64_t>()(object.column);
 
         return bitfield;
     }
@@ -110,7 +113,7 @@ int main() {
                 break;
             default:
                 // NO-OP
-                (void) nullptr;
+                (void)nullptr;
             }
 
             // iterate over the other knots

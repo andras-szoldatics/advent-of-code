@@ -1,10 +1,12 @@
 #include <algorithm>
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <limits>
 #include <sstream>
+#include <string>
 #include <unordered_map>
 #include <vector>
 
@@ -56,7 +58,7 @@ public:
     }
 };
 
-template<size_t SIZE>
+template <size_t SIZE>
 class VerticalTunnel {
 public:
     // state of the tunnel

@@ -1,7 +1,9 @@
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <list>
+#include <string>
 #include <vector>
 
 using namespace std;
@@ -103,7 +105,6 @@ public:
             value *= key;
         }
     }
-
 };
 
 int main() {
@@ -137,7 +138,8 @@ int main() {
         cout << "[first] 1000th number : " << *firstCursor << endl;
         cout << "[first] 2000th number : " << *secondCursor << endl;
         cout << "[first] 3000th number : " << *thirdCursor << endl;
-        cout << "[first] grove coordinates : " << (*firstCursor + *secondCursor + *thirdCursor) << endl << endl;
+        cout << "[first] grove coordinates : " << (*firstCursor + *secondCursor + *thirdCursor) << endl
+             << endl;
     }
 
     if (!secondMixer.values.empty()) {

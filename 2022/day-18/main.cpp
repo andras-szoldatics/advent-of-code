@@ -1,10 +1,14 @@
-#include <cstdint>
+#include <algorithm>
 #include <array>
+#include <cstddef>
+#include <cstdint>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <limits>
 #include <sstream>
 #include <queue>
+#include <string>
 #include <unordered_set>
 #include <vector>
 
@@ -13,12 +17,12 @@ using namespace std;
 typedef array<int64_t, 3> Position;
 typedef array<Position, 2> Interval;
 
-template<>
+template <>
 struct std::hash<Position> {
     std::size_t operator()(const Position& a) const {
-        std::size_t h1 = std::hash<int64_t>() (a[0]);
-        std::size_t h2 = std::hash<int64_t>() (a[1]);
-        std::size_t h3 = std::hash<int64_t>() (a[2]);
+        std::size_t h1 = std::hash<int64_t>()(a[0]);
+        std::size_t h2 = std::hash<int64_t>()(a[1]);
+        std::size_t h3 = std::hash<int64_t>()(a[2]);
 
         return (h1 + h2 + h3);
     }

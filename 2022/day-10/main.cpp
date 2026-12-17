@@ -1,6 +1,8 @@
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
+#include <string>
 #include <vector>
 
 using namespace std;
@@ -66,7 +68,8 @@ int main() {
         totalSignalStrength += signalStrength;
     }
 
-    cout << "total signal strength : " << totalSignalStrength << endl << endl;
+    cout << "total signal strength : " << totalSignalStrength << endl
+         << endl;
 
     // display parameters
     size_t numberOfRows = 6;

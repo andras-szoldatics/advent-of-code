@@ -1,13 +1,17 @@
+#include <algorithm>
+#include <array>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <functional>
 #include <iostream>
 #include <sstream>
+#include <string>
 #include <unordered_map>
 
 using namespace std;
 
-typedef function<int64_t ()> Yell;
+typedef function<int64_t()> Yell;
 
 class Monkey {
 public:
@@ -49,37 +53,37 @@ public:
             int64_t number = stoll(leftOperand);
 
             // assign a simple lambda
-            yell = [number] () -> int64_t {
-                    return number;
-                };
+            yell = [number]() -> int64_t {
+                return number;
+            };
         } else {
             // assign a flexible lamdba
-            yell = [&monkeys, leftOperand, rightOperand, sign] () -> int64_t {
-                    // retrieve short-hands
-                    int64_t left = monkeys.at(leftOperand).yell();
-                    int64_t right = monkeys.at(rightOperand).yell();
+            yell = [&monkeys, leftOperand, rightOperand, sign]() -> int64_t {
+                // retrieve short-hands
+                int64_t left = monkeys.at(leftOperand).yell();
+                int64_t right = monkeys.at(rightOperand).yell();
 
-                    // check sign type
-                    switch (sign.front()) {
-                    case '+':
-                        return (left + right);
-                        break;
-                    case '-':
-                        return (left - right);
-                        break;
-                    case '*':
-                        return (left * right);
-                        break;
-                    case '/':
-                        return (left / right);
-                        break;
-                    default:
-                        // NO-OP
-                        (void) nullptr;
-                    }
+                // check sign type
+                switch (sign.front()) {
+                case '+':
+                    return (left + right);
+                    break;
+                case '-':
+                    return (left - right);
+                    break;
+                case '*':
+                    return (left * right);
+                    break;
+                case '/':
+                    return (left / right);
+                    break;
+                default:
+                    // NO-OP
+                    (void)nullptr;
+                }
 
-                    return 0;
-                };
+                return 0;
+            };
         }
     }
 };
@@ -87,9 +91,9 @@ public:
 int64_t getResult(unordered_map<string, Monkey>& monkeys,
                   int64_t humanInput) {
     // re-write humn number
-    monkeys.at("humn").yell = [humanInput] () -> int64_t {
-            return humanInput;
-        };
+    monkeys.at("humn").yell = [humanInput]() -> int64_t {
+        return humanInput;
+    };
     return monkeys.at("root").yell();
 }
 

@@ -1,18 +1,17 @@
+#include <cstddef>
 #include <cstdint>
 #include <algorithm>
 #include <fstream>
 #include <functional>
 #include <iostream>
 #include <list>
-#include <memory>
 #include <sstream>
-#include <unordered_map>
-#include <unordered_set>
+#include <string>
 #include <vector>
 
 using namespace std;
 
-typedef function<int64_t (int64_t, int64_t)> Operation;
+typedef function<int64_t(int64_t, int64_t)> Operation;
 
 int64_t addNumber(int64_t original,
                   int64_t number) {
@@ -232,7 +231,8 @@ int main() {
     // display two most inspections
     cout << "[first] #1 monkey : " << firstInspections.at(0) << endl;
     cout << "[first] #2 monkey : " << firstInspections.at(1) << endl;
-    cout << "[first] monkey business : " << (firstInspections.at(0) * firstInspections.at(1)) << endl << endl;
+    cout << "[first] monkey business : " << (firstInspections.at(0) * firstInspections.at(1)) << endl
+         << endl;
 
     // count items at monkeys at start
     vector<size_t> secondInspections = monkeyBusiness(monkeys, 10000, superTestNumber);

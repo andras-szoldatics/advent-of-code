@@ -1,9 +1,10 @@
-#include <cstdint>
 #include <array>
+#include <cstddef>
 #include <fstream>
 #include <iostream>
 #include <list>
 #include <sstream>
+#include <string>
 
 using namespace std;
 
@@ -43,7 +44,7 @@ public:
     }
 };
 
-template<size_t SIZE>
+template <size_t SIZE>
 class CargoStacks {
 public:
     // current state
