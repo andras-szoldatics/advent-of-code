@@ -1,12 +1,13 @@
-#include <array>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
-#include <numeric>
 #include <optional>
 #include <sstream>
+#include <string>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 using namespace std;
@@ -107,7 +108,7 @@ optional<ThreeDee> getTwoDeeIntersection(const HailStone& s1,
                                          const HailStone& s2) {
     // calculate determinant using X and Y components
     EntryD determinant = (s1.velocity.x * s2.velocity.y) -
-        (s1.velocity.y * s2.velocity.x);
+                         (s1.velocity.y * s2.velocity.x);
 
     // check if determinant is 0
     if (determinant == 0.0) {
@@ -116,7 +117,7 @@ optional<ThreeDee> getTwoDeeIntersection(const HailStone& s1,
 
     // calculate time of intersection
     EntryD t1 = ((s2.position.x - s1.position.x)) * s2.velocity.y -
-        ((s2.position.y - s1.position.y) * s2.velocity.x);
+                ((s2.position.y - s1.position.y) * s2.velocity.x);
     t1 /= determinant;
 
     if (t1 < 0.0) {
@@ -125,7 +126,7 @@ optional<ThreeDee> getTwoDeeIntersection(const HailStone& s1,
 
     // calculate alternate time of intersection
     EntryD t2 = ((s2.position.x - s1.position.x)) * s1.velocity.y -
-        ((s2.position.y - s1.position.y) * s1.velocity.x);
+                ((s2.position.y - s1.position.y) * s1.velocity.x);
     t2 /= determinant;
 
     if (t2 < 0.0) {

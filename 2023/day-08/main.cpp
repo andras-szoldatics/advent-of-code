@@ -1,8 +1,11 @@
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <numeric>
+#include <string>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 using namespace std;

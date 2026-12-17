@@ -1,21 +1,23 @@
 #include <array>
+#include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <fstream>
 #include <iostream>
 #include <queue>
+#include <string>
 #include <unordered_map>
-#include <unordered_set>
 #include <vector>
 
 using namespace std;
 
 typedef array<int64_t, 2> Position;
 
-template<>
+template <>
 struct std::hash<Position> {
     size_t operator()(const array<int64_t, 2>& a) const {
-        size_t h1 = std::hash<int64_t>() (a.front());
-        size_t h2 = std::hash<int64_t>() (a.back());
+        size_t h1 = std::hash<int64_t>()(a.front());
+        size_t h2 = std::hash<int64_t>()(a.back());
 
         return (h1 + h2);
     }

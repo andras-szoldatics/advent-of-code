@@ -1,8 +1,13 @@
 #include <array>
+#include <cctype>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
+#include <functional>
 #include <iostream>
+#include <string>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 using namespace std;
@@ -12,11 +17,11 @@ typedef array<size_t, 2> Coordinate;
 namespace std {
 
 // extend hash for Coordinate
-template<>
+template <>
 struct hash<Coordinate> {
     size_t operator()(const Coordinate& c) const {
-        size_t bitfield = hash<size_t>() (c.front());
-        bitfield += hash<size_t>() (c.back());
+        size_t bitfield = hash<size_t>()(c.front());
+        bitfield += hash<size_t>()(c.back());
         return bitfield;
     }
 };

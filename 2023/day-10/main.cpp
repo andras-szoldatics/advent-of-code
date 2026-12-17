@@ -1,8 +1,12 @@
+#include <algorithm>
 #include <array>
+#include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <fstream>
 #include <iostream>
 #include <queue>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -26,11 +30,11 @@ public:
 typedef vector<Connection> Connections;
 typedef array<size_t, 2> Position;
 
-template<>
+template <>
 struct std::hash<Position> {
     std::size_t operator()(const array<size_t, 2>& a) const {
-        std::size_t h1 = std::hash<size_t>() (a[0]);
-        std::size_t h2 = std::hash<size_t>() (a[1]);
+        std::size_t h1 = std::hash<size_t>()(a[0]);
+        std::size_t h2 = std::hash<size_t>()(a[1]);
 
         return (h1 + h2);
     }

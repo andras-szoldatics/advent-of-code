@@ -1,7 +1,9 @@
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <optional>
+#include <string>
 #include <unordered_map>
 #include <vector>
 

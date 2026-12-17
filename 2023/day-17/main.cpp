@@ -1,9 +1,12 @@
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <optional>
 #include <queue>
+#include <string>
 #include <unordered_map>
 #include <vector>
 
@@ -15,11 +18,11 @@ typedef array<int64_t, 2> Position;
 
 namespace std {
 
-template<>
+template <>
 struct hash<Position> {
     size_t operator()(const Position& p) const {
-        size_t bitfield = hash<int64_t>() (p.front());
-        bitfield += hash<int64_t>() (p.back());
+        size_t bitfield = hash<int64_t>()(p.front());
+        bitfield += hash<int64_t>()(p.back());
         return bitfield;
     }
 };

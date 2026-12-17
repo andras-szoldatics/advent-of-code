@@ -1,9 +1,13 @@
+#include <algorithm>
 #include <array>
+#include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <fstream>
 #include <iostream>
 #include <optional>
 #include <stack>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -63,20 +67,20 @@ public:
 
 namespace std {
 
-template<>
+template <>
 struct hash<Position> {
     size_t operator()(const Position& p) const {
-        size_t bitfield = hash<int64_t>() (p.front());
-        bitfield += hash<int64_t>() (p.back());
+        size_t bitfield = hash<int64_t>()(p.front());
+        bitfield += hash<int64_t>()(p.back());
         return bitfield;
     }
 };
 
-template<>
+template <>
 struct hash<Ray> {
     size_t operator()(const Ray& r) const {
-        size_t bitfield = hash<Position>() (r.position);
-        bitfield += hash<uint8_t>() (static_cast<uint8_t>(r.section));
+        size_t bitfield = hash<Position>()(r.position);
+        bitfield += hash<uint8_t>()(static_cast<uint8_t>(r.section));
         return bitfield;
     }
 };

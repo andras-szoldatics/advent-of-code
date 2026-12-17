@@ -1,6 +1,10 @@
+#include <algorithm>
 #include <array>
+#include <cstddef>
 #include <fstream>
+#include <functional>
 #include <iostream>
+#include <string>
 #include <unordered_set>
 #include <vector>
 
@@ -12,11 +16,11 @@ typedef array<size_t, 2> Point;
 
 namespace std {
 
-template<>
+template <>
 struct hash<Point> {
     size_t operator()(const Point& p) const {
-        size_t bitfield = hash<size_t>() (p.front());
-        bitfield += hash<size_t>() (p.back());
+        size_t bitfield = hash<size_t>()(p.front());
+        bitfield += hash<size_t>()(p.back());
         return bitfield;
     }
 };
