@@ -45,7 +45,7 @@ public:
     }
 };
 
-optional<int64_t> findPath(const unordered_map<Position, size_t>& walls,
+optional<int64_t> findPath(const unordered_map<Position, int64_t>& walls,
                            const Position& start,
                            const Position& end,
                            int64_t fallenBytes) {
@@ -107,7 +107,7 @@ int main() {
     string line;
 
     // setup lookup storage
-    unordered_map<Position, size_t> walls;
+    unordered_map<Position, int64_t> walls;
     vector<Position> lookup;
     int64_t lines = 1;
 

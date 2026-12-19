@@ -132,7 +132,7 @@ int main() {
     int64_t secondTotal = 0;
 
     // iterate over lookup
-    for (const pair<Position, char>& entry : lookup) {
+    for (const pair<const Position, char>& entry : lookup) {
         firstTotal += countWords(lookup, entry.first, string("XMAS"));
         secondTotal += countX(lookup, entry.first);
     }

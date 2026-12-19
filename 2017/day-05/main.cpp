@@ -70,7 +70,7 @@ int main() {
     cout << "# of steps to jump outside: " << first_steps << endl;
 
     int64_t second_steps = check_program_2(instructions);
-    cout << "# of steps to strangely jump outside: " << second_steps << endl;
+    cout << "# of steps to jump outside (part 2): " << second_steps << endl;
 
     return 0;
 }

@@ -26,8 +26,8 @@ public:
     Module(const string& id,
            bool v) :
         id(id),
-        out(v),
-        type(0) {}
+        type(0),
+        out(v) {}
 
     Module(const string& id,
            const string& i1,
@@ -35,10 +35,10 @@ public:
            const Gate& g,
            size_t t) :
         id(id),
+        type(t),
         in1(i1),
         in2(i2),
-        gate(g),
-        type(t) {}
+        gate(g) {}
 
     // utility functions
     bool get() {
@@ -195,8 +195,8 @@ string findFaultyWires(const unordered_map<string, Module>& modules) {
             // retrieve short-hands
             const string& input1 = module.in1.value();
 
-            if (((input1.front() == 'x') && (input1 != string("x00")) ||
-                 ((input1.front() == 'y') && (input1 != string("y00"))))) {
+            if ((((input1.front() == 'x') && (input1 != string("x00"))) ||
+                 (((input1.front() == 'y') && (input1 != string("y00")))))) {
                 if (outgoing.count(module.id) == 0) {
                     faulty = true;
                 } else {

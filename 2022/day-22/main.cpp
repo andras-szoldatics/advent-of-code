@@ -231,10 +231,6 @@ private:
     }
 
     void moveSecond() {
-        // retrieve relevant intervals
-        const Interval& row = dimension->rowIntervals.at(position.front());
-        const Interval& column = dimension->columnIntervals.at(position.back());
-
         // generate new position & direction
         Coordinate nextPosition = position;
         nextPosition.front() += DIRECTIONS.at(direction).front();

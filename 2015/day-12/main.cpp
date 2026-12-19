@@ -46,7 +46,7 @@ int64_t parse(const string& line,
             // move cursor
             position++;
 
-            if (position >= 0) {
+            {
                 // temporary storage
                 size_t endOfValue = line.find('"', position);
                 string value = line.substr(position, endOfValue - position);

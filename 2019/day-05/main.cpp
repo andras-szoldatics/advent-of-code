@@ -57,9 +57,9 @@ public:
     Computer(const vector<int64_t>& backup) :
         tape(backup),
         cursor(0),
+        state(State::INITIALIZED),
         countStep(0),
-        countRead(0),
-        state(State::INITIALIZED) {}
+        countRead(0) {}
 
     // state functions
     void initialize() {
@@ -127,7 +127,7 @@ public:
         countStep += 1;
     }
 
-    void read(const Modes& modes) {
+    void read() {
         // check for input
         if (input.empty()) {
             state = State::ERROR;
@@ -232,7 +232,7 @@ public:
             break;
 
         case 3:
-            read(step.modes);
+            read();
             break;
 
         case 4:

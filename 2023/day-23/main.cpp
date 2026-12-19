@@ -115,8 +115,7 @@ public:
 
 typedef vector<vector<Edge>> Graph;
 
-Graph generateGraph(const Layout& layout,
-                    const Lookup& lookup,
+Graph generateGraph(const Lookup& lookup,
                     const Nodes& nodes,
                     Traversal traversal) {
     // temporary storage
@@ -281,12 +280,12 @@ int main() {
     markNodes(layout, lookup, nodes);
 
     // execute search - first
-    Graph firstGraph = generateGraph(layout, lookup, nodes, Traversal::CAUTIOUS);
+    Graph firstGraph = generateGraph(lookup, nodes, Traversal::CAUTIOUS);
     int64_t firstLongest = findLongestPath(firstGraph);
     cout << "[first] longest path: " << firstLongest << endl;
 
     // execute search - second
-    Graph secondGraph = generateGraph(layout, lookup, nodes, Traversal::DARING);
+    Graph secondGraph = generateGraph(lookup, nodes, Traversal::DARING);
     int64_t secondLongest = findLongestPath(secondGraph);
     cout << "[second] longest path: " << secondLongest << endl;
 

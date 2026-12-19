@@ -51,7 +51,7 @@ size_t findAntiNodes(const Antennas& antennas,
     unordered_set<Position> antinodes;
 
     // iterate over each set of frequencies
-    for (const pair<const char, vector<Position>> entry : antennas) {
+    for (const pair<const char, vector<Position>>& entry : antennas) {
         // check every pair of antennas
         for (size_t f = 0; f < entry.second.size(); f++) {
             // retrieve short-hands

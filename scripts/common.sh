@@ -25,6 +25,23 @@ function process_year() {
 
 function run_for_each_year() {
     local year
+    local selected_year="${3:-}"
+
+    if [[ -n "$selected_year" ]]; then
+        if [[ ! "$selected_year" =~ ^20[0-9]{2}$ ]]; then
+            echo "Invalid year: $selected_year (expected YYYY)" >&2
+            return 2
+        fi
+
+        year="$ROOT/$selected_year"
+        if [[ ! -d "$year" ]]; then
+            echo "No such year: $selected_year" >&2
+            return 1
+        fi
+
+        process_year "$year" "$1" "$2"
+        return $?
+    fi
 
     for year in "$ROOT"/20[0-9][0-9]; do
         [ -d "$year" ] || continue

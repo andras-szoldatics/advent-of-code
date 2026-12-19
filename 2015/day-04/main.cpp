@@ -21,17 +21,18 @@ string md5Hash(const std::string& key,
     EVP_DigestInit_ex(md5Context, EVP_md5(), nullptr);
     EVP_DigestUpdate(md5Context, input.c_str(), static_cast<unsigned long>(input.size()));
     unsigned int resultSize = EVP_MD_size(EVP_md5());
-    unsigned char result[resultSize];
+    unsigned char* result = new unsigned char[resultSize];
     EVP_DigestFinal_ex(md5Context, result, &resultSize);
 
     // assemble output as string
     std::stringstream output;
     output << std::hex << std::uppercase << std::setfill('0');
 
-    for (const auto& byte : result) {
-        output << std::setw(2) << int(byte);
+    for (unsigned int i = 0; i < resultSize; i++) {
+        output << std::setw(2) << int(result[i]);
     }
 
+    delete[] result;
     return output.str();
 }
 

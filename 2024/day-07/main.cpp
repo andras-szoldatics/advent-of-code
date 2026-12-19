@@ -60,7 +60,6 @@ optional<int64_t> decode(const Expression& expression,
             return result;
         }
 
-        size_t shift = 1;
         // shift to next state, modulo style
         for (size_t i = 0; i < state.size(); i++) {
             // retrieve short-hands

@@ -107,7 +107,7 @@ vector<Plot> processPlots(const Farm& map) {
     vector<Plot> plots;
 
     // iterate over entries
-    for (const pair<const Position, uint8_t>& entry : map) {
+    for (const pair<const Position, char>& entry : map) {
         // check if visited
         if (visited.count(entry.first) != 0) {
             continue;
