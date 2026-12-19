@@ -7,3 +7,6 @@
 
 # rust build stuff
 **/target
+
+# filter our local configs
+**/.zed
