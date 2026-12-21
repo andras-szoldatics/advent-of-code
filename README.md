@@ -29,6 +29,6 @@ If you want to test your input, this requires creating an ```input.txt``` file i
 | 2020 |  2 / 50 |
 | 2019 |  6 / 50 |
 | 2018 |  2 / 50 |
-| 2017 | 18 / 50 |
+| 2017 | 20 / 50 |
 | 2016 | 50 / 50 |
 | 2015 | 50 / 50 |
